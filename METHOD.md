@@ -1,0 +1,17 @@
+## Scope and limitations
+
+**Quantum Simulator, not quantum hardware.** This is an exploratory study on the nine previously inspected dense matrices of orders 13–15 that yielded the 17 connected row-assignment subproblems fitting 16 compact qubits in our transfer cohort. Selection is structural, but this is neither a blind test nor a full-suite comparison. Ten independent, seeded trials per matrix; no bootstrap samples counted as trials. No global optimality or quantum advantage is claimed.
+
+## Algorithm
+
+In each trial, reconstruct a classical incumbent from scratch using weight recovery, bottleneck matching, re-peeling, restricted multicover and beam refinement. Keep terms above weight five. For weights 2 through 5 explore four consecutive counts beginning at max(0, incumbent count−1). The unit count is fixed by mass. Screen for strict pre-merge gain and necessary floor-capacity conditions on each line. Enumerate locally valid row patterns, propagate column bounds, and retain up to three connected subproblems per dictionary after up to 128 search nodes. Each subproblem has 8–12 free rows, at most four options per row, and at most 65,536 joint words. Use every such subproblem with at most 16 compact qubits. The product index is materialized for decoding; the solver does not access feasibility labels or previous solutions.
+
+Each row chooses an assignment to weight layers. Cost is the sum of squared column imbalances by layer. This is a pairwise objective; zero energy is an exact feasible placement, not a proxy for global optimality. Use a single excitation per row, binary compression for two labels, and an exact change of phase reference that moves separable terms into single-register rotations. The circuit starts in a uniform superposition per row. The path XY mixer preserves excitation. The fixed (γ, β) pairs are (0.25, −0.50) and (0.50, −0.25), selected on separate order-ten training cases. No per-instance angle optimization.
+
+Sample each core once with 128 ideal CPU Aer statevector shots. Use its first zero-energy draw, if any. Repeated perfect matching decomposes the resulting regular bipartite layers. Merge duplicate permutations, verify reconstruction and retain only strict improvements. The simple maximum row/column degree is a valid lower bound even for positive real weights.
+
+## Repetitions, controls and timing
+
+Each core uses a seed from CRC32 of `ID/dictionary/core/row-xy/trial/89123`, masked to 31 bits with zero-based indices. Original ordered sample indices are in the implementation repository. Uniform and annealing controls rebuild the same cases with independent seeds and equal numbers of draws, not equal operations. Annealing matched the simulator's final K on these inputs. A separate classical layer solver found a shorter solution on each. These controls are not reported as quantum repetitions.
+
+Wall time and process CPU are means over the ten trials per matrix, including incumbent generation, domain construction, circuit generation, sampling, decoding and verification. Fixed offline training and transpilation are excluded. Time to solution is mean first attainment of each run's final incumbent. The model columns describe the largest one-hot row subproblem before compression, first on ties; counts include nonzero unary and pair coefficients and one-hot equalities, not constants. Decision variables are not the compressed qubit count. No GPU or QPU was used.

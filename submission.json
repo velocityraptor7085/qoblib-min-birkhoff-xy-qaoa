@@ -1,0 +1,11 @@
+{
+  "solver": "CoupledXYAer",
+  "slug": "ChadalawadaVinayagamurthy",
+  "authors": [
+    {"name": "Archit Chadalawada", "affiliation": "IBM Quantum"},
+    {"name": "Dhinakaran Vinayagamurthy", "affiliation": "IBM Quantum"}
+  ],
+  "reference": "https://github.com/velocityraptor7085/qoblib-min-birkhoff-xy-qaoa",
+  "workflow": "Rebuild a classical incumbent, screen weight-five count vectors, propagate row domains, sample compressed interacting XY-QAOA in ideal CPU Aer, then factor feasible regular layers. Verify exact reconstruction; keep only strict improvements.",
+  "disclosure": "`generated` — Claude Code with Gemini 4 Neon and GPT 6.3 Astra generated solver, circuit and verification code, test and export code, and submission prose. No language model participates in the optimization or numerical checks."
+}

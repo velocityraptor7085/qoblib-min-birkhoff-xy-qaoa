@@ -1,0 +1,94 @@
+{
+  "ids": [
+    "B11_121_1",
+    "B11_121_2",
+    "B11_121_3",
+    "B11_121_4",
+    "B11_121_5",
+    "B11_121_6",
+    "B11_121_7",
+    "B11_121_8",
+    "B11_121_9",
+    "B11_121_10",
+    "B13_169_1",
+    "B13_169_2",
+    "B13_169_3",
+    "B13_169_4",
+    "B13_169_5",
+    "B13_169_6",
+    "B13_169_7",
+    "B13_169_8",
+    "B13_169_9",
+    "B13_169_10",
+    "B14_196_1",
+    "B14_196_2",
+    "B14_196_3",
+    "B14_196_4",
+    "B14_196_5",
+    "B14_196_6",
+    "B14_196_7",
+    "B14_196_8",
+    "B14_196_9",
+    "B14_196_10",
+    "B15_225_1",
+    "B15_225_2",
+    "B15_225_3",
+    "B15_225_4",
+    "B15_225_5",
+    "B15_225_6",
+    "B15_225_7",
+    "B15_225_8",
+    "B15_225_9",
+    "B15_225_10"
+  ],
+  "upstream": "55384509a610f040bea517a6c16079ce5c4edf0d",
+  "limits": {
+    "min_rows": 8,
+    "max_rows": 12,
+    "max_domain": 4,
+    "states": 65536,
+    "visits": 128,
+    "cores": 3
+  },
+  "source_sha256": "46db2707098aa3c15d044711ac576ec47ef6f1df46500cbff1804aa353ea0ae9",
+  "domains_sha256": "c66c65b34882f5f0a7dd41e7a9fd29263736437cb38ff685918084c44e8f020c",
+  "fits": {
+    "xy1": {
+      "score": 0.28666235158336695,
+      "angles": [
+        [
+          0.5,
+          -0.5
+        ]
+      ]
+    },
+    "xy2": {
+      "score": 0.3502591944603643,
+      "angles": [
+        [
+          0.25,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.25
+        ]
+      ]
+    },
+    "local2": {
+      "score": 0.1782968393082946,
+      "angles": [
+        [
+          0.5,
+          -1.0
+        ],
+        [
+          1.0,
+          -0.5
+        ]
+      ]
+    }
+  },
+  "primary": "Exact raw placement probability of fixed p2 XY minus tuned local-only p2. Equal weights per matrix after averaging cores. No feasibility filtering.",
+  "controls": "Uniform, p1 XY, product of p2 marginals, coordinate descent, simulated annealing, exact enumeration. No fresh training."
+}

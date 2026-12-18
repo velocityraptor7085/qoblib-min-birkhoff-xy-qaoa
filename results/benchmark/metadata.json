@@ -1,0 +1,39 @@
+{
+  "upstream": "55384509a610f040bea517a6c16079ce5c4edf0d",
+  "ids": [
+    "B13_169_3",
+    "B13_169_4",
+    "B13_169_5",
+    "B14_196_5",
+    "B14_196_8",
+    "B14_196_9",
+    "B14_196_10",
+    "B15_225_4",
+    "B15_225_9"
+  ],
+  "hardware": "macOS-27.2.1-arm64-arm-64bit-Mach-O Apple M5 Max 36 GiB 18 logical CPUs",
+  "date": "2026-12-18",
+  "python": "3.15.2",
+  "packages": {
+    "qiskit": "2.6.3",
+    "qiskit-aer": "0.18.4",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "enhanced": true,
+  "trials": 10,
+  "shots": 128,
+  "seed": 89123,
+  "angles": [
+    [
+      0.25,
+      -0.5
+    ],
+    [
+      0.5,
+      -0.25
+    ]
+  ],
+  "training_n": 10,
+  "cohort": "All nine matrices with connected transfer cores of compact width <=16. Previously inspected benchmark cases."
+}
